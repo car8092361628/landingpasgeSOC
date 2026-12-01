@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wind Telecom · SOC gestionado: monitoreo, respuesta y reportes (borrador)</title>
+  <meta name="description" content="Borrador de landing page de Wind Telecom para promocionar su servicio de SOC gestionado: monitoreo de eventos, respuesta a incidentes, gestión de vulnerabilidades e informe mensual.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#031D53">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+/* ==========================================================================
+   landing.css — Landing de SOC gestionado, versión Wind Telecom (borrador interno)
+   Paleta tomada de wind.com.do (azules y marino). Mercadeo debe confirmar la guía
+   de marca final: los colores están como variables en :root.
+   ========================================================================== */
+:root {
+  --ink: #031D53; --ink-2: #052A6B; --ink-3: #07388A;
+  --accent: #4DB2FF; --accent-700: #006FCC; --accent-50: #E6F2FE;
+  --amber: #FBBF24; --amber-50: #FFF7DB; --amber-800: #7A4B00;
+  --bg: #F5F8FC; --surface: #FFFFFF; --line: #E3E6F2;
+  --text: #394055; --muted: #5A6278; --head: #031D53;
+  --p1: #B3141B; --p2: #C2410C; --p3: #8A5A00; --p4: #3B5B85;
+  --radius: 14px;
+  --shadow-sm: 0 1px 2px rgba(3, 29, 83, .06), 0 4px 14px rgba(3, 29, 83, .06);
+  --shadow-md: 0 18px 50px rgba(3, 29, 83, .18);
+  --header-h: 68px;
+  --wrap: 1180px;
+  --font-head: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+body { margin: 0; font-family: var(--font); font-size: 1rem; line-height: 1.65; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+img, svg { max-width: 100%; }
+h1, h2, h3, h4 { font-family: var(--font-head); color: var(--head); line-height: 1.15; margin: 0 0 .6em; letter-spacing: -.01em; }
+p { margin: 0 0 1em; }
+a { color: var(--accent-700); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+.skip { position: absolute; left: -999px; top: 0; background: #fff; color: var(--ink); padding: .6rem 1rem; z-index: 100; border-radius: 0 0 8px 0; }
+.skip:focus { left: 0; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ico { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Barra de maqueta ---------- */
+.mockbar { background: var(--amber); color: #2B1B00; font-size: .82rem; font-weight: 600; text-align: center; padding: .45rem 1rem; }
+
+/* ---------- Encabezado ---------- */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(3, 29, 83, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.header-row { display: flex; align-items: center; gap: 1.25rem; min-height: var(--header-h); }
+.brand { display: inline-flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; }
+.brand .ico { width: 1.9rem; height: 1.9rem; color: var(--accent); }
+.brand-logo { display: block; height: 34px; width: auto; }
+.brand-logo[hidden], .wordmark[hidden] { display: none; }
+.wordmark, .brand-tag, .nav a { white-space: nowrap; }
+.site-footer .brand-logo { height: 30px; }
+.wordmark { font-family: var(--font-head); font-weight: 800; letter-spacing: .06em; font-size: 1.15rem; }
+.brand-tag { font-size: .72rem; font-weight: 600; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: .1rem .6rem; color: #D7DBF0; letter-spacing: .04em; }
+.nav { margin-left: auto; display: flex; align-items: center; gap: .25rem; }
+.nav a { color: #D7DBF0; text-decoration: none; font-weight: 500; font-size: .95rem; padding: .5rem .7rem; border-radius: 8px; }
+.nav a:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.nav a[aria-current="true"] { color: var(--accent); }
+.nav a.btn { color: var(--ink); margin-left: .5rem; }
+.nav a.btn:hover { background: #7CC4FF; }
+.nav-toggle { display: none; margin-left: auto; background: none; border: 1px solid rgba(255, 255, 255, .3); color: #fff; border-radius: 8px; width: 44px; height: 44px; cursor: pointer; align-items: center; justify-content: center; }
+
+/* ---------- Botones ---------- */
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 600 .98rem var(--font); padding: .8rem 1.35rem; border-radius: 10px; border: 2px solid transparent; text-decoration: none; cursor: pointer; transition: transform .15s, background .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn .ico { width: 1.1rem; height: 1.1rem; }
+.btn-primary { background: var(--accent); color: var(--ink); }
+.btn-primary:hover { background: #7CC4FF; }
+.btn-ghost { border-color: rgba(255, 255, 255, .4); color: #fff; }
+.btn-ghost:hover { background: rgba(255, 255, 255, .1); }
+.btn-dark { background: var(--ink); color: #fff; justify-content: center; }
+.btn-dark:hover { background: var(--ink-3); }
+.btn-sm { padding: .55rem 1rem; font-size: .9rem; }
+
+/* ---------- Héroe ---------- */
+.hero { position: relative; overflow: hidden; color: #D7DBF0; padding: clamp(3rem, 7vw, 6rem) 0 clamp(5rem, 9vw, 8rem);
+  background:
+    radial-gradient(60% 80% at 85% 20%, rgba(77, 178, 255, .22), transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, rgba(0, 137, 247, .22), transparent 60%),
+    linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%); }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent);
+  mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent); }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.hero h1 { color: #fff; font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 800; margin: .8rem 0 1rem; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); max-width: 56ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.8rem 0 1.6rem; }
+.hero-points { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.hero-points li { display: flex; gap: .6rem; align-items: flex-start; }
+.hero-points .ico { width: 1.2rem; height: 1.2rem; color: var(--accent); margin-top: .3rem; }
+
+.radar-card { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 20px; padding: 1.4rem; box-shadow: var(--shadow-md); }
+.radar-card > header { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: #AEB5D6; margin-bottom: 1rem; }
+.chip-ill { background: var(--amber); color: #2B1B00; font-weight: 700; border-radius: 999px; padding: .1rem .6rem; font-size: .7rem; }
+.radar { position: relative; width: min(100%, 290px); aspect-ratio: 1; margin: 0 auto 1.2rem; border-radius: 50%; border: 1px solid rgba(77, 178, 255, .4);
+  background: repeating-radial-gradient(circle at center, transparent 0 36px, rgba(77, 178, 255, .22) 36px 37px), radial-gradient(circle, rgba(77, 178, 255, .12), transparent 70%); }
+.radar::before, .radar::after { content: ""; position: absolute; background: rgba(77, 178, 255, .22); }
+.radar::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.radar::after { top: 50%; left: 0; right: 0; height: 1px; }
+.sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 290deg, rgba(77, 178, 255, .45) 350deg, transparent 360deg); animation: sweep 5s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+.blip { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 6px rgba(251, 191, 36, .25); }
+.blip.b1 { left: 68%; top: 24%; }
+.blip.b2 { left: 30%; top: 62%; background: var(--accent); box-shadow: 0 0 0 6px rgba(77, 178, 255, .25); }
+.blip.b3 { left: 58%; top: 74%; }
+.feed { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.feed li { display: flex; justify-content: space-between; gap: 1rem; background: rgba(3, 29, 83, .55); border: 1px solid rgba(255, 255, 255, .1); border-radius: 10px; padding: .55rem .8rem; font-size: .86rem; color: #E4E7F7; }
+.feed .tag { font-weight: 700; font-size: .72rem; letter-spacing: .04em; color: var(--accent); white-space: nowrap; align-self: center; }
+.feed .tag.warn { color: var(--amber); }
+.radar-note { font-size: .76rem; color: #AEB5D6; margin: .9rem 0 0; }
+
+/* ---------- Franja de confianza ---------- */
+.strip { margin-top: -3rem; position: relative; z-index: 2; }
+.strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 1.2rem; }
+.strip-item { display: flex; gap: .8rem; align-items: flex-start; padding: .2rem .4rem; }
+.strip-item .ico { color: var(--accent-700); width: 1.7rem; height: 1.7rem; }
+.strip-item strong { display: block; color: var(--head); font-family: var(--font-head); font-size: .98rem; line-height: 1.25; }
+.strip-item span { display: block; font-size: .86rem; color: var(--muted); line-height: 1.4; margin-top: .2rem; }
+
+/* ---------- Secciones ---------- */
+.section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.section.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.section.dark { background: var(--ink); color: #C9CEE8; }
+.section.dark h2, .section.dark h3 { color: #fff; }
+.kicker { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-700); margin-bottom: .6rem; }
+.section.dark .kicker { color: var(--accent); }
+.section h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 800; max-width: 26ch; }
+.section-lead { max-width: 64ch; color: var(--muted); font-size: 1.06rem; }
+.section.dark .section-lead { color: #AEB5D6; }
+.cards { display: grid; gap: 1.2rem; margin-top: 2.2rem; }
+.cards-3 { grid-template-columns: repeat(3, 1fr); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #BBD9F7; }
+.card-ico { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 12px; background: var(--accent-50); color: var(--accent-700); margin-bottom: 1rem; }
+.card h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+.card p { color: var(--muted); font-size: .96rem; }
+.checks { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .45rem; font-size: .92rem; }
+.checks li { display: flex; gap: .55rem; align-items: flex-start; }
+.checks .ico { width: 1.05rem; height: 1.05rem; color: var(--accent-700); margin-top: .35rem; }
+.dark .checks .ico, .aside-card .checks .ico { color: var(--accent); }
+.next { margin-top: 1.4rem; font-size: 1rem; }
+
+/* ---------- Cómo funciona ---------- */
+.steps { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; counter-reset: s; }
+.steps li { background: var(--ink-2); border: 1px solid rgba(255, 255, 255, .1); border-radius: var(--radius); padding: 1.5rem 1.3rem 1.3rem; counter-increment: s; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--accent); color: var(--ink); font: 800 1rem var(--font-head); margin-bottom: 1rem; }
+.steps h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+.steps p { font-size: .92rem; color: #AEB5D6; margin: 0; }
+.steps .when { display: inline-block; margin-top: .9rem; font-size: .74rem; font-weight: 700; color: var(--amber); letter-spacing: .08em; }
+
+/* ---------- Niveles de servicio ---------- */
+.levels { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.5rem; margin-top: 2.2rem; align-items: start; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); }
+.table { width: 100%; border-collapse: collapse; font-size: .93rem; min-width: 640px; }
+.table th, .table td { padding: .85rem 1rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table thead th { background: #EAF1FB; color: var(--head); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; }
+.table tbody tr:last-child th, .table tbody tr:last-child td { border-bottom: 0; }
+.table td { color: var(--muted); }
+.sev { display: inline-flex; align-items: center; gap: .45rem; font-weight: 800; font-family: var(--font-head); white-space: nowrap; }
+.sev::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: currentColor; }
+.sev.p1 { color: var(--p1); } .sev.p2 { color: var(--p2); } .sev.p3 { color: var(--p3); } .sev.p4 { color: var(--p4); }
+.aside-card { background: var(--ink); color: #C9CEE8; border-radius: var(--radius); padding: 1.6rem; box-shadow: var(--shadow-md); }
+.aside-card h3 { color: #fff; font-size: 1.1rem; }
+.scroll-hint { display: none; font-size: .84rem; color: var(--muted); margin: 1.2rem 0 -1rem; }
+.note-dark { font-size: .9rem; margin: 1.2rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .15); }
+.note { font-size: .88rem; color: var(--muted); margin-top: 1rem; }
+.note.warn { background: var(--amber-50); border: 1px solid #F0D58A; color: var(--amber-800); border-radius: 10px; padding: .8rem 1rem; }
+
+/* ---------- Cumplimiento ---------- */
+.chips-title { font-size: 1.05rem; margin: 2.6rem 0 0; }
+.chips { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .45rem .95rem; font-weight: 600; font-size: .9rem; color: var(--head); }
+
+/* ---------- Preguntas ---------- */
+.faq { max-width: 820px; margin-top: 2rem; display: grid; gap: .7rem; }
+.faq details { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 0 1.2rem; }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 1rem 0; font: 700 1.02rem var(--font-head); color: var(--head); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--accent-700); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--muted); padding-bottom: 1rem; margin: 0; }
+
+/* ---------- Contacto ---------- */
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.form { background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 1.6rem; box-shadow: var(--shadow-md); display: grid; gap: 1rem; }
+.field { display: grid; gap: .35rem; }
+.field label { font-weight: 600; font-size: .9rem; color: var(--head); }
+.field input, .field select, .field textarea { font: inherit; padding: .7rem .85rem; border: 1.5px solid #C4CADF; border-radius: 9px; background: #fff; color: var(--text); width: 100%; }
+.field textarea { min-height: 110px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid rgba(77, 178, 255, .5); border-color: var(--accent-700); }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-status { border-radius: 10px; padding: .8rem 1rem; margin: 0; font-size: .92rem; background: var(--amber-50); border: 1px solid #F0D58A; color: var(--amber-800); }
+.form-status[hidden] { display: none; }
+
+/* ---------- Pie ---------- */
+.site-footer { background: var(--ink); color: #AEB5D6; padding: 3rem 0 2rem; font-size: .92rem; border-top: 1px solid rgba(255, 255, 255, .08); }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+.site-footer h2 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #fff; margin-bottom: .8rem; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.site-footer a { color: #C9CEE8; text-decoration: none; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+.site-footer .brand { color: #fff; }
+.footer-note { margin: .8rem 0 0; max-width: 36ch; }
+.legal { border-top: 1px solid rgba(255, 255, 255, .12); margin: 2rem 0 0; padding-top: 1.2rem; font-size: .82rem; max-width: 100ch; }
+
+/* ---------- Aparición al desplazar ---------- */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- Adaptable ---------- */
+@media (max-width: 980px) {
+  .hero-grid, .levels, .contact { grid-template-columns: 1fr; }
+  .cards-3 { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .strip-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 1200px) {
+  .nav-toggle { display: inline-flex; }
+  .nav { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: var(--ink); padding: .8rem 1.25rem 1.2rem; border-bottom: 1px solid rgba(255, 255, 255, .12); display: none; }
+  .nav.is-open { display: flex; }
+  .nav a { padding: .85rem .6rem; }
+  .nav a.btn { margin: .6rem 0 0; justify-content: center; }
+  .brand-tag { display: none; }
+}
+@media (max-width: 620px) {
+  .cards-3, .steps, .strip-grid, .row-2, .footer-grid { grid-template-columns: 1fr; }
+  .strip { margin-top: -2rem; }
+}
+@media (max-width: 700px) {
+  /* La tabla de niveles se desplaza de lado: aviso visible y columna de severidad fija */
+  .scroll-hint { display: block; }
+  .table tbody th, .table thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 1px 0 0 var(--line); }
+  .table thead th:first-child { background: #EAF1FB; }
+}
+
+/* ---------- Accesibilidad e impresión ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sweep { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .btn, .card { transition: none; }
+}
+@media print {
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+  .site-header, .mockbar { position: static; }
+  .hero, .section.dark { background: #fff !important; color: #000 !important; }
+  .hero h1, .section.dark h2, .section.dark h3 { color: #000 !important; }
+}
+
+</style>
+  </head>
+<body id="top">
+  <!-- Iconos reutilizables (símbolos SVG) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A10 10 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3 3.6M6.5 7.5A17 17 0 0 0 2 12s3.6 7 10 7a9 9 0 0 0 3.6-.8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.01"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <div class="mockbar" role="note">
+    Borrador interno · no publicar sin aprobación de Mercadeo, Legal y Comercial · precios, paquetes, horarios y SLA pendientes
+  </div>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Wind Telecom, SOC gestionado, inicio">
+        <!-- Logo oficial enlazado desde wind.com.do; si no carga, se muestra el nombre en texto.
+             Para producción: descargar el archivo a assets/ y apuntar src a esa copia local. -->
+        <img class="brand-logo" src="https://wind.com.do/wp-content/uploads/2022/10/Logo-Wind-Blanco.png" alt="Wind Telecom" height="34" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+        <span class="wordmark" hidden>WIND TELECOM</span>
+        <span class="brand-tag">SOC gestionado</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#niveles">Niveles de servicio</a>
+        <a href="#datos">Protección de datos</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="btn btn-primary btn-sm" href="#contacto">Solicitar información</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== HÉROE ===================== -->
+    <section class="hero" aria-labelledby="h-hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><svg class="ico" aria-hidden="true" style="width:1.1rem;height:1.1rem"><use href="#i-eye"/></svg> Centro de operaciones de seguridad</p>
+          <h1 id="h-hero">Un SOC gestionado que <em>vigila, detecta y responde</em> por tu organización</h1>
+          <p class="lead">Monitoreo de eventos, respuesta a incidentes y gestión de vulnerabilidades para tu red, tus servidores y tu nube, con informe mensual y aviso inmediato de incidentes críticos.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contacto">Solicitar una evaluación <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#servicios">Ver los servicios</a>
+          </div>
+          <ul class="hero-points">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Fuentes de log y severidades acordadas contigo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Acciones de respuesta preautorizadas y reversibles</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Informe mensual y aviso inmediato de incidentes P1 y P2</li>
+          </ul>
+        </div>
+
+        <aside class="radar-card" aria-label="Vista ilustrativa del servicio">
+          <header><span>Vista ilustrativa</span><span class="chip-ill">Ejemplo</span></header>
+          <div class="radar" aria-hidden="true">
+            <div class="sweep"></div>
+            <span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span>
+          </div>
+          <ul class="feed">
+            <li><span>Inicio de sesión inusual</span><span class="tag">TRIAGE</span></li>
+            <li><span>Equipo aislado según playbook</span><span class="tag warn">CONTENIDO</span></li>
+            <li><span>Informe mensual de servicio</span><span class="tag">LISTO</span></li>
+          </ul>
+          <p class="radar-note">Ilustración con datos de ejemplo; no son eventos reales.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== CONFIANZA ===================== -->
+    <div class="wrap strip">
+      <div class="strip-grid">
+        <div class="strip-item"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><div><strong>Datos separados por cliente</strong><span>Aislamiento lógico probado al menos una vez al año</span></div></div>
+        <div class="strip-item"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg><div><strong>Acceso mínimo y con MFA</strong><span>Cada consulta de un analista queda registrada</span></div></div>
+        <div class="strip-item"><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg><div><strong>Sin acceso al contenido</strong><span>Por política, no se lee ni se almacena contenido de comunicaciones</span></div></div>
+        <div class="strip-item"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><div><strong>Informe mensual</strong><span>Y aviso inmediato de incidentes P1 y P2 según contrato</span></div></div>
+      </div>
+    </div>
+
+    <!-- ===================== SERVICIOS ===================== -->
+    <section class="section" id="servicios" aria-labelledby="h-serv">
+      <div class="wrap">
+        <p class="kicker">Catálogo</p>
+        <h2 id="h-serv">Seis servicios, un solo equipo detrás</h2>
+        <p class="section-lead">El catálogo sigue las áreas del marco FIRST CSIRT Services Framework: eventos y monitoreo, incidentes, vulnerabilidades, inteligencia y conocimiento. El alcance de cada paquete se define en tu contrato.</p>
+
+        <div class="cards cards-3">
+          <article class="card reveal">
+            <div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg></div>
+            <h3>Monitoreo y gestión de eventos</h3>
+            <p>Recolectamos y analizamos los registros de tus redes, servidores, nube y correo para detectar actividad sospechosa.</p>
+            <ul class="checks">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Fuentes de log definidas en la incorporación</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Detecciones ajustadas durante los primeros 30 días</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Cobertura medida frente a MITRE ATT&amp;CK</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg></div>
+            <h3>Respuesta a incidentes</h3>
+            <p>Analizamos, contenemos, erradicamos y recuperamos, y te avisamos de inmediato cuando el incidente es P1 o P2.</p>
+            <ul class="checks">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Contención reversible según playbook aprobado</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Acciones preautorizadas por ti</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Revisión posterior con acciones correctivas</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg></div>
+            <h3>Gestión de vulnerabilidades</h3>
+            <p>Identificamos y priorizamos vulnerabilidades según el riesgo real, y damos seguimiento a su corrección en plazos definidos.</p>
+            <ul class="checks">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Escaneo periódico de activos</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Priorización por riesgo, no solo por puntaje</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Seguimiento de correcciones en plazo</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></div>
+            <h3>Inteligencia y búsqueda proactiva</h3>
+            <p>Convertimos información sobre amenazas en búsquedas proactivas, detecciones y decisiones de riesgo.</p>
+            <ul class="checks">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Búsquedas periódicas de amenazas (threat hunting)</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Inteligencia aplicada a nuevas detecciones</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></div>
+            <h3>Análisis forense y evidencia</h3>
+            <p>Preservamos y analizamos la evidencia digital de forma confiable, repetible y utilizable ante terceros.</p>
+            <ul class="checks">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Cadena de custodia documentada</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Análisis repetible y verificable</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></div>
+            <h3>Reportes y mejora continua</h3>
+            <p>Informe mensual de servicio, aviso inmediato de incidentes críticos y revisión constante de la calidad.</p>
+            <ul class="checks">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Indicadores honestos: no se cierran casos ni se cambian severidades para mejorar un número</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Revisión mensual de calidad por muestreo</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CÓMO FUNCIONA ===================== -->
+    <section class="section dark" id="como-funciona" aria-labelledby="h-how">
+      <div class="wrap">
+        <p class="kicker">Cómo funciona</p>
+        <h2 id="h-how">De la incorporación a la operación diaria</h2>
+        <p class="section-lead">Cada cliente pasa por el mismo proceso, para que el servicio parta con reglas claras y no con sorpresas.</p>
+        <ol class="steps">
+          <li class="reveal"><h3>Alcance y activos</h3><p>Definimos contigo qué se protege, quiénes son los contactos y cómo se escala un incidente.</p><span class="when">INCORPORACIÓN</span></li>
+          <li class="reveal"><h3>Fuentes y severidades</h3><p>Conectamos las fuentes de log y acordamos la severidad de cada tipo de evento, las acciones preautorizadas y los criterios de aceptación.</p><span class="when">INCORPORACIÓN</span></li>
+          <li class="reveal"><h3>Afinación</h3><p>Durante los primeros 30 días ajustamos las detecciones para reducir ruido y falsos positivos.</p><span class="when">30 DÍAS</span></li>
+          <li class="reveal"><h3>Operación y reportes</h3><p>Monitoreamos, respondemos y te entregamos el informe mensual de servicio.</p><span class="when">MES A MES</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== NIVELES DE SERVICIO ===================== -->
+    <section class="section" id="niveles" aria-labelledby="h-sla">
+      <div class="wrap">
+        <p class="kicker">Niveles de servicio</p>
+        <h2 id="h-sla">Qué tan rápido actuamos según la gravedad</h2>
+        <p class="section-lead">Cada incidente se clasifica de P1 a P4. Estos son los objetivos de referencia del borrador de políticas; los SLA del contrato se acuerdan contigo.</p>
+
+        <p class="scroll-hint">Desliza la tabla hacia los lados para ver todos los tiempos →</p>
+        <div class="levels">
+          <div class="table-wrap reveal" role="region" tabindex="0" aria-label="Objetivos de tiempo por severidad">
+            <table class="table">
+              <thead>
+                <tr><th scope="col">Severidad</th><th scope="col">Ejemplos</th><th scope="col">Reconocer</th><th scope="col">Triage</th><th scope="col">Contener</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span class="sev p1">P1 Crítica</span></th><td>Servicio esencial caído o degradado, ransomware activo, fuga confirmada de datos sensibles</td><td>≤ 15 min</td><td>≤ 30 min</td><td>≤ 1 h</td></tr>
+                <tr><th scope="row"><span class="sev p2">P2 Alta</span></th><td>Compromiso confirmado de un sistema crítico o de una cuenta privilegiada; ataque DDoS con degradación parcial</td><td>≤ 30 min</td><td>≤ 1 h</td><td>≤ 4 h</td></tr>
+                <tr><th scope="row"><span class="sev p3">P3 Media</span></th><td>Compromiso de un equipo o una cuenta sin propagación; phishing con credenciales entregadas</td><td>≤ 1 h</td><td>≤ 2 h</td><td>≤ 24 h</td></tr>
+                <tr><th scope="row"><span class="sev p4">P4 Baja</span></th><td>Actividad sospechosa sin impacto, escaneos, incumplimientos menores</td><td>≤ 8 h</td><td>≤ 2 días hábiles</td><td>≤ 5 días hábiles</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="aside-card reveal">
+            <h3>Qué recibes en cada caso</h3>
+            <ul class="checks">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Aviso inmediato de incidentes P1 y P2, según el contrato</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Actualizaciones periódicas mientras el incidente siga abierto</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Revisión posterior con acciones correctivas</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Informe mensual con los indicadores del servicio</li>
+            </ul>
+            <p class="note-dark"><strong>Horario:</strong> lo define cada paquete del catálogo. El plan del SOC es llegar a cobertura 24x7x365 por fases, empezando por horario extendido con guardia para P1 y P2.</p>
+          </aside>
+        </div>
+        <p class="note warn">Los tiempos son objetivos preliminares. Por política interna, los SLA ofrecidos a clientes no pueden ser más exigentes de lo que el SOC puede medir y cumplir.</p>
+      </div>
+    </section>
+
+    <!-- ===================== PROTECCIÓN DE DATOS ===================== -->
+    <section class="section alt" id="datos" aria-labelledby="h-data">
+      <div class="wrap">
+        <p class="kicker">Protección de datos</p>
+        <h2 id="h-data">Quien vigila tus sistemas también está vigilado</h2>
+        <p class="section-lead">Un SOC ve información sensible. Por eso sus propios accesos tienen límites, controles y auditoría.</p>
+        <div class="cards cards-3">
+          <article class="card reveal"><div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></div><h3>Datos segregados</h3><p>Los datos y las alertas de cada cliente están separados lógicamente. Ningún analista accede a datos de un cliente sin necesidad operativa.</p></article>
+          <article class="card reveal"><div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></div><h3>Acceso mínimo y MFA</h3><p>Acceso por rol, cuentas administrativas nominales y autenticación multifactor en todas las plataformas del SOC.</p></article>
+          <article class="card reveal"><div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></div><h3>Consultas auditadas</h3><p>Las consultas y acciones de los analistas se registran y se revisan por muestreo cada mes.</p></article>
+          <article class="card reveal"><div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg></div><h3>Datos sensibles enmascarados</h3><p>Los campos sensibles se muestran enmascarados por defecto. Por política, el SOC no accede ni almacena contenido de comunicaciones.</p></article>
+          <article class="card reveal"><div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></div><h3>Confidencialidad</h3><p>El personal y los terceros con acceso pasan una verificación previa y firman un acuerdo de confidencialidad.</p></article>
+          <article class="card reveal"><div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg></div><h3>Salida ordenada</h3><p>Al terminar el servicio se revocan los accesos, se retiran los colectores y los datos se devuelven o se destruyen, con constancia.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PARA QUIÉN + CUMPLIMIENTO ===================== -->
+    <section class="section" id="cumplimiento" aria-labelledby="h-who">
+      <div class="wrap">
+        <p class="kicker">Para quién es</p>
+        <h2 id="h-who">Pensado para organizaciones que dependen de su red</h2>
+        <div class="cards cards-3">
+          <article class="card reveal"><div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></div><h3>Operaciones críticas</h3><p>Empresas cuyos servicios, ventas o producción dependen de redes y sistemas que no pueden detenerse.</p></article>
+          <article class="card reveal"><div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg></div><h3>Entidades reguladas</h3><p>Si estás supervisado, el contrato refleja tus obligaciones de notificación y coordinación sectorial.</p></article>
+          <article class="card reveal"><div class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></div><h3>Equipos de TI pequeños</h3><p>Organizaciones sin un SOC propio que necesitan ojos y respuesta especializada sin armar un equipo desde cero.</p></article>
+        </div>
+
+        <h3 class="chips-title">Diseñado en alineación con</h3>
+        <ul class="chips reveal">
+          <li>NIST CSF 2.0</li><li>ISO/IEC 27035</li><li>ISO/IEC 27002:2022</li><li>CIS Controls v8.1</li><li>MITRE ATT&amp;CK</li><li>Res. INDOTEL 126-2021</li><li>Ley 172-13</li>
+        </ul>
+        <p class="note">Alineación de diseño, no certificación. Cualquier certificación se indicará únicamente cuando exista y pueda verificarse.</p>
+      </div>
+    </section>
+
+    <!-- ===================== PREGUNTAS ===================== -->
+    <section class="section alt" id="preguntas" aria-labelledby="h-faq">
+      <div class="wrap">
+        <p class="kicker">Preguntas frecuentes</p>
+        <h2 id="h-faq">Lo que suelen preguntar antes de contratar</h2>
+        <div class="faq">
+          <details><summary>¿Qué incluye el servicio?</summary><p>Monitoreo y gestión de eventos, respuesta a incidentes, gestión de vulnerabilidades, inteligencia y búsqueda proactiva de amenazas, apoyo forense e informes. El alcance, el horario, las fuentes soportadas y las exclusiones se definen en el catálogo y en tu contrato.</p></details>
+          <details><summary>¿Cuánto tarda la incorporación?</summary><p>Cada cliente pasa por un proceso de incorporación: alcance y activos, fuentes de log, contactos y escalamiento, severidades, acciones preautorizadas y criterios de aceptación. Después, los primeros 30 días son de afinación. La duración de la incorporación depende de tu entorno y se confirma en la propuesta.</p></details>
+          <details><summary>¿El SOC actúa sin consultarme?</summary><p>Solo con las acciones que preautorizas en la incorporación. La contención es reversible (aislar un equipo, deshabilitar una cuenta, bloquear un indicador) y las acciones destructivas no se automatizan.</p></details>
+          <details><summary>¿Mis datos se mezclan con los de otros clientes?</summary><p>No. Los datos y las alertas de cada cliente están separados lógicamente y el aislamiento se prueba al menos una vez al año.</p></details>
+          <details><summary>¿Qué pasa si hay un incidente crítico?</summary><p>Los incidentes P1 y P2 se notifican de inmediato según el contrato, usando los contactos y el escalamiento acordados en la incorporación. Si eres una entidad supervisada, el contrato refleja tus plazos de notificación.</p></details>
+          <details><summary>¿Y si quiero terminar el servicio?</summary><p>Se revocan los accesos, se retiran los colectores y los datos se devuelven o se destruyen, con constancia.</p></details>
+          <details><summary>¿Cuánto cuesta?</summary><p>Esta maqueta no incluye precios. Los paquetes y tarifas se definirán en el catálogo comercial.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="section dark" id="contacto" aria-labelledby="h-contact">
+      <div class="wrap contact">
+        <div>
+          <p class="kicker">Hablemos</p>
+          <h2 id="h-contact">Solicita una evaluación de tu entorno</h2>
+          <p class="section-lead">Cuéntanos qué necesitas proteger. Revisamos tu alcance, te proponemos un paquete del catálogo y acordamos los niveles de servicio y el plan de incorporación.</p>
+          <ul class="checks next">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Revisamos tu alcance y tus activos</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Te proponemos un paquete del catálogo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Acordamos SLA y plan de incorporación</li>
+          </ul>
+        </div>
+
+        <form class="form" id="contact-form" novalidate>
+          <div class="row-2">
+            <div class="field"><label for="f-name">Nombre</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="f-company">Empresa</label><input id="f-company" name="company" type="text" autocomplete="organization" required></div>
+          </div>
+          <div class="field"><label for="f-email">Correo corporativo</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field">
+            <label for="f-size">Tamaño de la organización</label>
+            <select id="f-size" name="size">
+              <option>1 a 50 personas</option>
+              <option>51 a 250 personas</option>
+              <option>Más de 250 personas</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-msg">¿Qué necesitas proteger?</label><textarea id="f-msg" name="message"></textarea></div>
+          <button class="btn btn-dark" type="submit">Solicitar información <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="form-status" id="form-status" role="status" tabindex="-1" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Wind Telecom, volver al inicio"><img class="brand-logo" src="https://wind.com.do/wp-content/uploads/2022/10/Logo-Wind-Blanco.png" alt="Wind Telecom" height="30" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="wordmark" hidden>WIND TELECOM</span></a>
+        <p class="footer-note">Servicio de SOC gestionado de Wind Telecom. Borrador: Mercadeo debe aplicar la guía de marca final antes de publicar.</p>
+      </div>
+      <div>
+        <h2>Servicio</h2>
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#niveles">Niveles de servicio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Confianza</h2>
+        <ul>
+          <li><a href="#datos">Protección de datos</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="legal">Borrador de landing page para revisión interna de Wind Telecom. El contenido se basa en el borrador v0.1 de las políticas del SOC (2026-12-01) y está sujeto a validación de Comercial, Legal y Cumplimiento. Precios, paquetes, horarios y SLA son preliminares. Esta página no constituye una oferta ni un contrato. Las menciones a estándares indican alineación de diseño, no certificación.</p>
+    </div>
+  </footer>
+<script>
+/* ==========================================================================
+   landing.js — Landing de SOC gestionado (Wind Telecom, borrador)
+   Sin dependencias. Menú móvil, resaltado de la sección actual, aparición al
+   desplazar y formulario de borrador (no envía datos).
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function init() {
+    /* ---- Menú móvil ---- */
+    var nav = document.getElementById('primary-nav');
+    var toggle = document.getElementById('nav-toggle');
+    function closeNav() {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+    }
+    toggle.addEventListener('click', function () {
+      var open = !nav.classList.contains('is-open');
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) { closeNav(); toggle.focus(); }
+    });
+
+    /* ---- Sección actual en el menú ---- */
+    var links = [].slice.call(nav.querySelectorAll('a[href^="#"]:not(.btn)'));
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var sections = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    function spy() {
+      var current = null;
+      sections.forEach(function (s) { if (s.getBoundingClientRect().top <= 140) current = s.id; });
+      links.forEach(function (a) {
+        if (current && byId[current] === a) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { spy(); ticking = false; });
+    }, { passive: true });
+    spy();
+
+    /* ---- Aparición al desplazar ---- */
+    var items = [].slice.call(document.querySelectorAll('.reveal'));
+    function settle(el) {
+      // Al terminar la animación se quita .reveal para que el hover use su propia transición.
+      el.addEventListener('transitionend', function done(e) {
+        if (e.target !== el) return;
+        el.removeEventListener('transitionend', done);
+        el.classList.remove('reveal', 'is-in');
+        el.style.transitionDelay = '';
+      });
+    }
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          settle(en.target);
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      items.forEach(function (el, i) {
+        el.style.transitionDelay = (i % 3) * 70 + 'ms';
+        io.observe(el);
+      });
+    }
+
+    /* ---- Formulario de borrador: no envía ni guarda nada ---- */
+    var form = document.getElementById('contact-form');
+    var status = document.getElementById('form-status');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      status.hidden = false;
+      status.textContent = 'Este formulario es un borrador: no envía ni guarda datos. Conéctalo al CRM, al correo o al formulario corporativo de Wind Telecom antes de publicar.';
+      status.focus();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
